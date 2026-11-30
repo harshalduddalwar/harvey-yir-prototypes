@@ -7,8 +7,10 @@ Static site, no build step. Every version is a plain HTML page:
 - **V3** `v3.html`: the continuous read, chapter sheets sliding over one another
 - **V4** `v4.html`: the screen is the book
 - **V5** `v5.html`: the book with redline, tear-off and notes
-- **V6** `v6.html`: the latest — light landing, drawn monogram intro, StPageFlip page turns,
+- **V6** `v6.html` — light landing, drawn monogram intro, StPageFlip page turns,
   backgrounds A–E, Panel / Margin index, Tray / Desk tools, hold-and-drag tear-off
+- **V7** `v7.html`: the latest — the latest Figma pages (59 spreads, new chapter paintings), solid section
+  colours, octagon-stamp index with chapter cards, 1/2/3-column overview, the tear-off as its own moment, no sound
 
-Pages are the Figma spreads exported as images in `spreads/`. Fonts are in `fonts/`.
+Pages are the Figma spreads exported as images: `spreads/` for V1–V6, `spreads7/` for V7. Fonts are in `fonts/`.
 V6 loads the page-turn library (page-flip 2.0.7, MIT) from jsDelivr.
