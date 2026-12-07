@@ -13,6 +13,7 @@ Static site, no build step. Every version is a plain HTML page:
   colours, octagon-stamp index with chapter cards, 1/2/3-column overview, the tear-off as its own moment, no sound
 - **V8** `v8.html`: the objects version — scissors to clip and share, a monocle for the Reading view, hover hints, dimmed overview
 - **V9** `v9.html`: the icons version — small stamp tools that grow with labels on hover, Clip & Share and Reading view, overview pushes aside for the index
+- **V10** `v10.html`: V9 with a Magnify loupe in place of the Reading view — tap the stamp, move over a page to read it up close (+/− or Ctrl+scroll to zoom, Esc to stop); stamps open with labels by default
 
-Pages are the Figma spreads exported as images: `spreads/` for V1–V6, `spreads7/` for V7–V9. Fonts are in `fonts/`.
+Pages are the Figma spreads exported as images: `spreads/` for V1–V6, `spreads7/` for V7–V10. Fonts are in `fonts/`.
 V6 loads the page-turn library (page-flip 2.0.7, MIT) from jsDelivr.
