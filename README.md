@@ -19,6 +19,8 @@ Static site, no build step. Every version is a plain HTML page:
   and the text index bar on the left: Overview, Content, Introduction, Chapters I–VIII. Hovering a row closes the room
   over the book and shows that chapter's card; the card stays until you click a row or the card (opens the chapter),
   click elsewhere or press Esc
+- **V13** `v13.html` (phone) and `v13-phone.html` (the same inside an iPhone frame, for desktop viewing): the mobile
+  version with the new spreads and a V 1/2/3 switch: V1 the card deck, V2 the scroll on rollers, V3 the V14 book
 
 Pages are the Figma spreads exported as images: `spreads/` for V1–V6, `spreads7/` for V7–V10, `spreads8/` for V14.
 Chapter paintings for V14's index cards are in `img/ch8/`. Fonts are in `fonts/`.

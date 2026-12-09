@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Harvey Year in Review V13 · Phone</title>
+<style>
+  html,body{margin:0;height:100%;background:#D9D6CC;overflow:hidden}
+  body{display:grid;place-items:center;font:12px/1.4 -apple-system,system-ui,sans-serif;color:#3B3428}
+  .wrap{position:absolute;left:50%;top:calc(50% - 14px);transform:translate(-50%,-50%) scale(var(--s,1))}
+  .phone{box-sizing:border-box;position:relative;width:402px;height:874px;padding:12px;border-radius:68px;background:#111;
+    box-shadow:0 0 0 2px #2a2a2a inset,0 0 0 1px #000,0 40px 80px -20px rgba(0,0,0,.45),0 18px 36px -18px rgba(0,0,0,.35)}
+  .screen{position:relative;width:100%;height:100%;border-radius:56px;overflow:hidden;background:#EFEDE5}
+  iframe{position:absolute;left:0;right:0;top:54px;bottom:0;width:100%;height:calc(100% - 54px);border:0}
+  .sb{position:absolute;top:0;left:0;right:0;height:54px;display:flex;align-items:center;justify-content:space-between;padding:4px 34px 0 46px;box-sizing:border-box;font:600 16px/1 -apple-system,system-ui,sans-serif;color:#0F0E0D;background:#EFEDE5;z-index:1}
+  .sb svg{display:block}.sb .r{display:flex;gap:6px;align-items:center}
+  .island{position:absolute;top:23px;left:50%;width:124px;height:36px;margin-left:-62px;border-radius:20px;background:#000;z-index:2;pointer-events:none}
+  .btn{position:absolute;background:#1a1a1a;border-radius:2px}
+  .b1{left:-3px;top:180px;width:3px;height:34px}.b2{left:-3px;top:240px;width:3px;height:62px}
+  .b3{left:-3px;top:316px;width:3px;height:62px}.b4{right:-3px;top:262px;width:3px;height:100px}
+  .note{position:fixed;bottom:14px;left:0;right:0;text-align:center;opacity:.55}
+  .note a{color:inherit}
+</style>
+</head>
+<body>
+  <div class="wrap" id="wrap">
+    <div class="phone">
+      <i class="btn b1"></i><i class="btn b2"></i><i class="btn b3"></i><i class="btn b4"></i>
+      <div class="screen">
+        <div class="island"></div>
+        <div class="sb"><span id="clk">9:41</span><span class="r">
+          <svg width="18" height="11" viewBox="0 0 18 11"><rect x="0" y="7" width="3" height="4" rx="1" fill="#0F0E0D"/><rect x="5" y="5" width="3" height="6" rx="1" fill="#0F0E0D"/><rect x="10" y="2.5" width="3" height="8.5" rx="1" fill="#0F0E0D"/><rect x="15" y="0" width="3" height="11" rx="1" fill="#0F0E0D"/></svg>
+          <svg width="16" height="11" viewBox="0 0 16 11"><path d="M8 2.2c2.2 0 4.2.8 5.7 2.2l1.1-1.1A9.6 9.6 0 0 0 8 .6 9.6 9.6 0 0 0 1.2 3.3l1.1 1.1A8 8 0 0 1 8 2.2Zm0 3.2c1.3 0 2.5.5 3.4 1.3l1.1-1.1A6.5 6.5 0 0 0 8 3.8a6.5 6.5 0 0 0-4.5 1.8l1.1 1.1c.9-.8 2.1-1.3 3.4-1.3Zm0 3.2c.5 0 .9.2 1.2.5L8 10.3 6.8 9.1c.3-.3.7-.5 1.2-.5Z" fill="#0F0E0D"/></svg>
+          <svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#0F0E0D" opacity=".4"/><rect x="2" y="2" width="20" height="9" rx="2" fill="#0F0E0D"/><path d="M25 4.5v4c.8-.3 1.3-1.1 1.3-2s-.5-1.7-1.3-2Z" fill="#0F0E0D" opacity=".4"/></svg>
+        </span></div>
+        <iframe id="fr" title="Harvey Year in Review V13"></iframe>
+      </div>
+    </div>
+  </div>
+  <div class="note">Scroll with your trackpad inside the phone · <a href="v13.html" target="_blank">open full page</a></div>
+<script>
+  const fit=()=>{const s=Math.min(1,(innerHeight-70)/874,(innerWidth-32)/402);document.getElementById('wrap').style.setProperty('--s',s)};
+  addEventListener('resize',fit);fit();
+  document.getElementById('fr').src='v13.html?v='+Date.now()+location.hash;
+</script>
+</body>
+</html>
