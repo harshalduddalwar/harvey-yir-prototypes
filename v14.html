@@ -1419,6 +1419,34 @@ html body.closed .landing-mark{width:73px}
 body:has(.ov.on) .ixbar{--b-fg:var(--ds-ink);z-index:61}
 .intro-c .ixbar{opacity:1;transition:opacity 1.2s ease .5s,color .7s ease}
 </style>
+<script>
+/* V14, only when embedded in the phone page (V13 · V3): page images load only when they are on screen or close to it, and the far ones are let go again.
+   Every spread exists in several places (deck, scroll, overview, reader); loading all of them at once took ~3 GB
+   once decoded, and iPhone Safari reloads the tab when it runs out of memory. */
+(function(){
+  if(!/[?&]embed=1/.test(location.search)) return;
+  const SEL='img[src*="spreads8/"]:not([data-lz])';
+  const park=im=>{ if(im.dataset.lz) return; const u=im.getAttribute('src'); if(u&&!im.dataset.src) im.dataset.src=u; im.dataset.lz='1'; im.removeAttribute('src'); };
+  const scan=root=>{ if(root.matches&&root.matches('img')){ if(root.matches(SEL)||(root.dataset.src&&!root.dataset.lz)) park(root); return; }
+    root.querySelectorAll&&root.querySelectorAll(SEL+',img[data-src]:not([data-lz])').forEach(park); };
+  scan(document);
+  new MutationObserver(ms=>{ for(const m of ms){ if(m.type==='attributes'){ const t=m.target; if(t.tagName==='IMG'&&/spreads8\//.test(t.getAttribute('src')||'')&&!t.dataset.on){ delete t.dataset.lz; park(t); } } else m.addedNodes.forEach(n=>n.nodeType===1&&scan(n)); } })
+    .observe(document.documentElement,{childList:true,subtree:true,attributes:true,attributeFilter:['src']});
+  const vis=el=>el.checkVisibility?el.checkVisibility({checkOpacity:true,checkVisibilityCSS:true}):!!(el.offsetWidth||el.offsetHeight||el.getClientRects().length);
+  let t=0;
+  const tick=()=>{ t=0; const H=innerHeight, W=innerWidth;
+    document.querySelectorAll('img[data-lz]').forEach(im=>{
+      const r=im.getBoundingClientRect(), on=im.dataset.on==='1';
+      const near=r.width>0&&r.bottom>-H*2&&r.top<H*3&&r.right>-W&&r.left<W*2, far=!r.width||r.bottom<-H*4||r.top>H*5;
+      if(!on&&near&&vis(im)){ im.dataset.on='1'; im.src=im.dataset.src; }
+      else if(on&&(far||!vis(im))){ im.dataset.on=''; im.removeAttribute('src'); }
+    }); };
+  const req=()=>{ if(!t) t=setTimeout(tick,60); };
+  addEventListener('scroll',req,{capture:true,passive:true}); addEventListener('resize',req); addEventListener('transitionend',req,true);
+  addEventListener('pointerup',req,true); addEventListener('touchend',req,{capture:true,passive:true});
+  setInterval(tick,400); addEventListener('DOMContentLoaded',tick);
+})();
+</script>
 </head>
 <body class="closed preload ix-m">
 <div class="amb" id="amb" aria-hidden="true"><b class="pic"></b><i></i><i></i><b class="desk"></b></div>
