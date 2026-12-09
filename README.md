@@ -15,5 +15,11 @@ Static site, no build step. Every version is a plain HTML page:
 - **V9** `v9.html`: the icons version — small stamp tools that grow with labels on hover, Clip & Share and Reading view, overview pushes aside for the index
 - **V10** `v10.html`: V9 with a Magnify loupe in place of the Reading view — tap the stamp, move over a page to read it up close (+/− or Ctrl+scroll to zoom, Esc to stop); stamps open with labels by default
 
-Pages are the Figma spreads exported as images: `spreads/` for V1–V6, `spreads7/` for V7–V10. Fonts are in `fonts/`.
+- **V14** `v14.html`: the desktop book with the new Figma spreads (62 spreads, new chapter openers and paintings)
+  and the text index bar on the left: Overview, Content, Introduction, Chapters I–VIII. Hovering a row closes the room
+  over the book and shows that chapter's card; the card stays until you click a row or the card (opens the chapter),
+  click elsewhere or press Esc
+
+Pages are the Figma spreads exported as images: `spreads/` for V1–V6, `spreads7/` for V7–V10, `spreads8/` for V14.
+Chapter paintings for V14's index cards are in `img/ch8/`. Fonts are in `fonts/`.
 V6 loads the page-turn library (page-flip 2.0.7, MIT) from jsDelivr.
